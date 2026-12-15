@@ -1,7 +1,96 @@
-@import "tailwindcss";
+* {
+  margin: 0;
+  padding: 0;
+  border: 0 solid currentColor;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+svg {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.grow {
+  flex-grow: 1;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-3 {
+  gap: 11px;
+}
+.gap-4 {
+  gap: 14px;
+}
+.mx-auto {
+  margin-inline: auto;
+}
+.plot {
+  display: flex;
+  gap: 3px;
+  height: 228px;
+  margin: 25px 0 36px;
+  background: repeating-linear-gradient(#edf0f7 0 1px, transparent 1px 25%);
+  border-bottom: 1px solid #e8e8f4;
+}
+.plot button {
+  position: relative;
+  flex: 1;
+}
+.plot button:hover {
+  background: #f6f5ff;
+}
+.plot .bar,
+.plot .target {
+  position: absolute;
+  inset: auto 0 0;
+  background: #826aee;
+  border-radius: 4px 4px 0 0;
+}
+.plot .target {
+  border-top: 3px solid #f59d43;
+}
+.plot small {
+  position: absolute;
+  top: 104%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+}
+@media (max-width: 1250px) {
+  .plot button:nth-child(even) small {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .plot button:not(:nth-child(4n + 1)) small {
+    display: none;
+  }
+}
+
 :root {
   font:
-    14px/1.45 "Inter Variable",
+    14px/1.45 "Segoe UI",
     Arial,
     sans-serif;
   color: #202538;
@@ -1353,14 +1442,7 @@ dialog form p {
 .graph h2 {
   font-size: 17px;
 }
-.graph .recharts-wrapper {
-  font-size: 11px;
-  cursor: pointer;
-  margin-top: 18px;
-}
-.graph .recharts-cartesian-grid line {
-  stroke: #e5e9f2;
-}
+
 .keys {
   font-size: 12px;
   gap: 15px;

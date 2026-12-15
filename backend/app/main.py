@@ -299,11 +299,11 @@ def source():
             "backend/app/*.sql",
             "backend/requirements.txt",
             "backend/tests/*.py",
-            "frontend/src/*",
-            "frontend/*.ts",
-            "frontend/*.json",
+            "frontend/*.js",
+            "frontend/*.css",
+            "frontend/*.txt",
             "frontend/index.html",
-            "frontend/dist/**/*",
+            "start.cmd",
             "README.md",
             ".gitignore",
         ]:
@@ -317,7 +317,7 @@ def source():
     )
 
 
-dist = ROOT / "frontend" / "dist"
+dist = ROOT / "frontend"
 app.mount(
     "/", StaticFiles(directory=str(dist), html=True, check_dir=False), name="frontend"
 )
